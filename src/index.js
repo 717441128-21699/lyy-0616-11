@@ -300,8 +300,12 @@ app.post('/api/boards/:boardId/undo', authMiddleware, (req, res) => {
   try {
     const { opId } = req.body;
     const result = undoOperation(req.params.boardId, req.user.userId, opId);
+    const s = getStore();
+    const undoOp = Array.from(s.operations.values()).find(
+      op => op.boardId === req.params.boardId && op.seq === result.seq && op.type === 'undo'
+    );
     broadcastOperation(io, req.params.boardId, result.seq, 'undo',
-      { undoneOpId: result.undoneOpId, undoneOpType: result.undoneOpType },
+      undoOp ? undoOp.payload : { undoneOpId: result.undoneOpId, undoneOpType: result.undoneOpType, inverse: result.inverse },
       req.user.userId, req.user.username);
     res.json(result);
   } catch (err) {
@@ -341,3 +345,5 @@ app.use((err, req, res, _next) => {
 server.listen(PORT, () => {
   console.log(`Kanban collaborative backend running on port ${PORT}`);
 });
+
+module.exports = server;

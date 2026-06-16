@@ -1,0 +1,959 @@
+{
+  "users": {
+    "394d7eac-4313-4eca-910f-3c66b7d95b58": {
+      "id": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "username": "alice",
+      "passwordHash": "a64bffe084bdeaaddbfa8657f4f96f9fa8aeb7c51dea41cf8a8948c58fb73b06",
+      "createdAt": 1781625583449
+    },
+    "f27fb63d-edfd-4dea-846f-3aba5dcfa81b": {
+      "id": "f27fb63d-edfd-4dea-846f-3aba5dcfa81b",
+      "username": "bob",
+      "passwordHash": "a64bffe084bdeaaddbfa8657f4f96f9fa8aeb7c51dea41cf8a8948c58fb73b06",
+      "createdAt": 1781625583459
+    }
+  },
+  "boards": {
+    "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532": {
+      "id": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "title": "协作看板",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583464,
+      "seq": 33
+    }
+  },
+  "boardMembers": {
+    "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532:394d7eac-4313-4eca-910f-3c66b7d95b58": {
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "role": "owner",
+      "joinedAt": 1781625583464
+    },
+    "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532:f27fb63d-edfd-4dea-846f-3aba5dcfa81b": {
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "userId": "f27fb63d-edfd-4dea-846f-3aba5dcfa81b",
+      "role": "viewer",
+      "joinedAt": 1781625585077
+    }
+  },
+  "columns": {
+    "15c36241-a0e0-40a3-a5a3-c20db2d06a06": {
+      "id": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "title": "待办",
+      "position": "V",
+      "createdAt": 1781625583467
+    },
+    "c293132f-c9aa-4c36-91f8-586ec186979d": {
+      "id": "c293132f-c9aa-4c36-91f8-586ec186979d",
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "title": "已完成",
+      "position": "k",
+      "createdAt": 1781625583548
+    }
+  },
+  "cards": {
+    "fdf20379-0017-4689-870c-dc8ef7ee4540": {
+      "id": "fdf20379-0017-4689-870c-dc8ef7ee4540",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片1",
+      "description": "",
+      "position": "V",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583473,
+      "updatedAt": 1781625583535,
+      "version": 1
+    },
+    "ce75b107-c3ab-43fa-8510-cf9a8a4bdbbc": {
+      "id": "ce75b107-c3ab-43fa-8510-cf9a8a4bdbbc",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片2",
+      "description": "",
+      "position": "k",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583475,
+      "updatedAt": 1781625583475,
+      "version": 1
+    },
+    "dc4db61c-87b7-4328-9bb5-47c7b4d5d828": {
+      "id": "dc4db61c-87b7-4328-9bb5-47c7b4d5d828",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片3",
+      "description": "",
+      "position": "r",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583476,
+      "updatedAt": 1781625583476,
+      "version": 1
+    },
+    "5c6b7d67-a787-43a2-8b32-4f2f702e935d": {
+      "id": "5c6b7d67-a787-43a2-8b32-4f2f702e935d",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片4",
+      "description": "",
+      "position": "v",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583478,
+      "updatedAt": 1781625583527,
+      "version": 1
+    },
+    "6c25b180-7c1c-40c9-9caa-f8bd8d38d3bf": {
+      "id": "6c25b180-7c1c-40c9-9caa-f8bd8d38d3bf",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片5",
+      "description": "",
+      "position": "x",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583480,
+      "updatedAt": 1781625583480,
+      "version": 1
+    },
+    "b74b7865-eeb6-4087-b1f7-0d38ddd541a9": {
+      "id": "b74b7865-eeb6-4087-b1f7-0d38ddd541a9",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片6",
+      "description": "",
+      "position": "y",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583481,
+      "updatedAt": 1781625583481,
+      "version": 1
+    },
+    "2a382af9-732d-40f9-b9d6-1eaef12bdcfb": {
+      "id": "2a382af9-732d-40f9-b9d6-1eaef12bdcfb",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片7",
+      "description": "",
+      "position": "yV",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583482,
+      "updatedAt": 1781625583482,
+      "version": 1
+    },
+    "f844e8be-19c7-4c97-9c74-447b246e37d5": {
+      "id": "f844e8be-19c7-4c97-9c74-447b246e37d5",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片8",
+      "description": "",
+      "position": "yk",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583483,
+      "updatedAt": 1781625583483,
+      "version": 1
+    },
+    "4b537b97-7083-4f82-b0ae-b096b6e237c1": {
+      "id": "4b537b97-7083-4f82-b0ae-b096b6e237c1",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片9",
+      "description": "",
+      "position": "yr",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583485,
+      "updatedAt": 1781625583485,
+      "version": 1
+    },
+    "2c993d8d-f6f7-44f0-8ba3-a37ce7a26480": {
+      "id": "2c993d8d-f6f7-44f0-8ba3-a37ce7a26480",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片10",
+      "description": "",
+      "position": "yv",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583486,
+      "updatedAt": 1781625583486,
+      "version": 1
+    },
+    "c729d029-1922-49cd-801d-99b8100b9c6a": {
+      "id": "c729d029-1922-49cd-801d-99b8100b9c6a",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片11",
+      "description": "",
+      "position": "yx",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583487,
+      "updatedAt": 1781625583487,
+      "version": 1
+    },
+    "2249cc4e-525a-4e61-b9bc-78988c67290a": {
+      "id": "2249cc4e-525a-4e61-b9bc-78988c67290a",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片12",
+      "description": "",
+      "position": "yy",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583488,
+      "updatedAt": 1781625583488,
+      "version": 1
+    },
+    "df9c41fc-ba18-43d4-ba19-4cc4e203132d": {
+      "id": "df9c41fc-ba18-43d4-ba19-4cc4e203132d",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片13",
+      "description": "",
+      "position": "yyV",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583489,
+      "updatedAt": 1781625583489,
+      "version": 1
+    },
+    "11f0f742-0ad7-411d-b74e-8ff3d2329c5c": {
+      "id": "11f0f742-0ad7-411d-b74e-8ff3d2329c5c",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片14",
+      "description": "",
+      "position": "yyk",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583490,
+      "updatedAt": 1781625583490,
+      "version": 1
+    },
+    "29a758a8-716d-4592-8768-9a161279315b": {
+      "id": "29a758a8-716d-4592-8768-9a161279315b",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片15",
+      "description": "",
+      "position": "yyr",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583491,
+      "updatedAt": 1781625583491,
+      "version": 1
+    },
+    "394759ae-fa27-4801-85d7-d0b9000ad2b6": {
+      "id": "394759ae-fa27-4801-85d7-d0b9000ad2b6",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片16",
+      "description": "",
+      "position": "yyv",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583492,
+      "updatedAt": 1781625583492,
+      "version": 1
+    },
+    "7dbb4f1b-0999-41d4-996b-a1969abab50b": {
+      "id": "7dbb4f1b-0999-41d4-996b-a1969abab50b",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片17",
+      "description": "",
+      "position": "yyx",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583493,
+      "updatedAt": 1781625583493,
+      "version": 1
+    },
+    "99a665c8-a846-4825-bf16-c387e0994184": {
+      "id": "99a665c8-a846-4825-bf16-c387e0994184",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片18",
+      "description": "",
+      "position": "yyy",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583494,
+      "updatedAt": 1781625583494,
+      "version": 1
+    },
+    "a797b4c1-b8b9-4b45-b0ec-d32018dd2f95": {
+      "id": "a797b4c1-b8b9-4b45-b0ec-d32018dd2f95",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片19",
+      "description": "",
+      "position": "yyyV",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583495,
+      "updatedAt": 1781625583495,
+      "version": 1
+    },
+    "0f2456bd-f9a4-4743-a994-8663229148ed": {
+      "id": "0f2456bd-f9a4-4743-a994-8663229148ed",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "卡片20",
+      "description": "",
+      "position": "yyyk",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583496,
+      "updatedAt": 1781625583496,
+      "version": 1
+    },
+    "6b7642e8-ed39-47f6-8d12-d74b03f3f98e": {
+      "id": "6b7642e8-ed39-47f6-8d12-d74b03f3f98e",
+      "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+      "title": "插入的卡片",
+      "description": "",
+      "position": "yF",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583499,
+      "updatedAt": 1781625583499,
+      "version": 1
+    },
+    "2b275263-b7f4-4b9b-b3be-f7f1a613cc59": {
+      "id": "2b275263-b7f4-4b9b-b3be-f7f1a613cc59",
+      "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+      "title": "列2卡片2",
+      "description": "",
+      "position": "k",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583541,
+      "updatedAt": 1781625583541,
+      "version": 1
+    },
+    "20d4eae9-bf01-43eb-be40-8a40ec9901d6": {
+      "id": "20d4eae9-bf01-43eb-be40-8a40ec9901d6",
+      "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+      "title": "列2卡片3",
+      "description": "",
+      "position": "r",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583542,
+      "updatedAt": 1781625583542,
+      "version": 1
+    },
+    "e29b4e66-51a6-451c-8102-dab607d09ec6": {
+      "id": "e29b4e66-51a6-451c-8102-dab607d09ec6",
+      "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+      "title": "列2卡片1",
+      "description": "",
+      "position": "V",
+      "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "createdAt": 1781625583540,
+      "updatedAt": 1781625583540,
+      "version": 1
+    }
+  },
+  "operations": {
+    "1": {
+      "id": 1,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 1,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "column_create",
+      "payload": {
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "待办",
+        "position": "V"
+      },
+      "undone": false,
+      "createdAt": 1781625583467
+    },
+    "2": {
+      "id": 2,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 2,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "column_create",
+      "payload": {
+        "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+        "title": "已完成",
+        "position": "k"
+      },
+      "undone": false,
+      "createdAt": 1781625583471
+    },
+    "3": {
+      "id": 3,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 3,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "fdf20379-0017-4689-870c-dc8ef7ee4540",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片1",
+        "description": "",
+        "position": "V"
+      },
+      "undone": false,
+      "createdAt": 1781625583473
+    },
+    "4": {
+      "id": 4,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 4,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "ce75b107-c3ab-43fa-8510-cf9a8a4bdbbc",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片2",
+        "description": "",
+        "position": "k"
+      },
+      "undone": false,
+      "createdAt": 1781625583475
+    },
+    "5": {
+      "id": 5,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 5,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "dc4db61c-87b7-4328-9bb5-47c7b4d5d828",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片3",
+        "description": "",
+        "position": "r"
+      },
+      "undone": false,
+      "createdAt": 1781625583476
+    },
+    "6": {
+      "id": 6,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 6,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "5c6b7d67-a787-43a2-8b32-4f2f702e935d",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片4",
+        "description": "",
+        "position": "v"
+      },
+      "undone": false,
+      "createdAt": 1781625583478
+    },
+    "7": {
+      "id": 7,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 7,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "6c25b180-7c1c-40c9-9caa-f8bd8d38d3bf",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片5",
+        "description": "",
+        "position": "x"
+      },
+      "undone": false,
+      "createdAt": 1781625583480
+    },
+    "8": {
+      "id": 8,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 8,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "b74b7865-eeb6-4087-b1f7-0d38ddd541a9",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片6",
+        "description": "",
+        "position": "y"
+      },
+      "undone": false,
+      "createdAt": 1781625583481
+    },
+    "9": {
+      "id": 9,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 9,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "2a382af9-732d-40f9-b9d6-1eaef12bdcfb",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片7",
+        "description": "",
+        "position": "yV"
+      },
+      "undone": false,
+      "createdAt": 1781625583482
+    },
+    "10": {
+      "id": 10,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 10,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "f844e8be-19c7-4c97-9c74-447b246e37d5",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片8",
+        "description": "",
+        "position": "yk"
+      },
+      "undone": false,
+      "createdAt": 1781625583483
+    },
+    "11": {
+      "id": 11,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 11,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "4b537b97-7083-4f82-b0ae-b096b6e237c1",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片9",
+        "description": "",
+        "position": "yr"
+      },
+      "undone": false,
+      "createdAt": 1781625583485
+    },
+    "12": {
+      "id": 12,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 12,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "2c993d8d-f6f7-44f0-8ba3-a37ce7a26480",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片10",
+        "description": "",
+        "position": "yv"
+      },
+      "undone": false,
+      "createdAt": 1781625583486
+    },
+    "13": {
+      "id": 13,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 13,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "c729d029-1922-49cd-801d-99b8100b9c6a",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片11",
+        "description": "",
+        "position": "yx"
+      },
+      "undone": false,
+      "createdAt": 1781625583487
+    },
+    "14": {
+      "id": 14,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 14,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "2249cc4e-525a-4e61-b9bc-78988c67290a",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片12",
+        "description": "",
+        "position": "yy"
+      },
+      "undone": false,
+      "createdAt": 1781625583488
+    },
+    "15": {
+      "id": 15,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 15,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "df9c41fc-ba18-43d4-ba19-4cc4e203132d",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片13",
+        "description": "",
+        "position": "yyV"
+      },
+      "undone": false,
+      "createdAt": 1781625583489
+    },
+    "16": {
+      "id": 16,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 16,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "11f0f742-0ad7-411d-b74e-8ff3d2329c5c",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片14",
+        "description": "",
+        "position": "yyk"
+      },
+      "undone": false,
+      "createdAt": 1781625583490
+    },
+    "17": {
+      "id": 17,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 17,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "29a758a8-716d-4592-8768-9a161279315b",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片15",
+        "description": "",
+        "position": "yyr"
+      },
+      "undone": false,
+      "createdAt": 1781625583491
+    },
+    "18": {
+      "id": 18,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 18,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "394759ae-fa27-4801-85d7-d0b9000ad2b6",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片16",
+        "description": "",
+        "position": "yyv"
+      },
+      "undone": false,
+      "createdAt": 1781625583492
+    },
+    "19": {
+      "id": 19,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 19,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "7dbb4f1b-0999-41d4-996b-a1969abab50b",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片17",
+        "description": "",
+        "position": "yyx"
+      },
+      "undone": false,
+      "createdAt": 1781625583493
+    },
+    "20": {
+      "id": 20,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 20,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "99a665c8-a846-4825-bf16-c387e0994184",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片18",
+        "description": "",
+        "position": "yyy"
+      },
+      "undone": false,
+      "createdAt": 1781625583494
+    },
+    "21": {
+      "id": 21,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 21,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "a797b4c1-b8b9-4b45-b0ec-d32018dd2f95",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片19",
+        "description": "",
+        "position": "yyyV"
+      },
+      "undone": false,
+      "createdAt": 1781625583495
+    },
+    "22": {
+      "id": 22,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 22,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "0f2456bd-f9a4-4743-a994-8663229148ed",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "卡片20",
+        "description": "",
+        "position": "yyyk"
+      },
+      "undone": false,
+      "createdAt": 1781625583496
+    },
+    "23": {
+      "id": 23,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 23,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "6b7642e8-ed39-47f6-8d12-d74b03f3f98e",
+        "columnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "title": "插入的卡片",
+        "description": "",
+        "position": "yF"
+      },
+      "undone": false,
+      "createdAt": 1781625583499
+    },
+    "24": {
+      "id": 24,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 24,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_move",
+      "payload": {
+        "cardId": "5c6b7d67-a787-43a2-8b32-4f2f702e935d",
+        "fromColumnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+        "toColumnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+        "previousPosition": "v",
+        "newPosition": "V",
+        "afterCardId": null,
+        "beforeCardId": null
+      },
+      "undone": true,
+      "createdAt": 1781625583501
+    },
+    "25": {
+      "id": 25,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 25,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "undo",
+      "payload": {
+        "undoneOpId": 24,
+        "undoneOpSeq": 24,
+        "undoneOpType": "card_move",
+        "inverse": {
+          "action": "card_move",
+          "cardId": "5c6b7d67-a787-43a2-8b32-4f2f702e935d",
+          "fromColumnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+          "toColumnId": "15c36241-a0e0-40a3-a5a3-c20db2d06a06",
+          "position": "v"
+        }
+      },
+      "undone": false,
+      "createdAt": 1781625583527
+    },
+    "26": {
+      "id": 26,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 26,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_update",
+      "payload": {
+        "cardId": "fdf20379-0017-4689-870c-dc8ef7ee4540",
+        "previousTitle": "卡片1",
+        "title": "修改后的标题"
+      },
+      "undone": true,
+      "createdAt": 1781625583534
+    },
+    "27": {
+      "id": 27,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 27,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "undo",
+      "payload": {
+        "undoneOpId": 26,
+        "undoneOpSeq": 26,
+        "undoneOpType": "card_update",
+        "inverse": {
+          "action": "card_update",
+          "cardId": "fdf20379-0017-4689-870c-dc8ef7ee4540",
+          "title": "卡片1"
+        }
+      },
+      "undone": false,
+      "createdAt": 1781625583535
+    },
+    "28": {
+      "id": 28,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 28,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "e29b4e66-51a6-451c-8102-dab607d09ec6",
+        "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+        "title": "列2卡片1",
+        "description": "",
+        "position": "V"
+      },
+      "undone": false,
+      "createdAt": 1781625583540
+    },
+    "29": {
+      "id": 29,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 29,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "2b275263-b7f4-4b9b-b3be-f7f1a613cc59",
+        "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+        "title": "列2卡片2",
+        "description": "",
+        "position": "k"
+      },
+      "undone": false,
+      "createdAt": 1781625583541
+    },
+    "30": {
+      "id": 30,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 30,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "card_create",
+      "payload": {
+        "cardId": "20d4eae9-bf01-43eb-be40-8a40ec9901d6",
+        "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+        "title": "列2卡片3",
+        "description": "",
+        "position": "r"
+      },
+      "undone": false,
+      "createdAt": 1781625583542
+    },
+    "31": {
+      "id": 31,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 31,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "column_delete",
+      "payload": {
+        "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+        "title": "已完成",
+        "position": "k",
+        "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+        "createdAt": 1781625583471,
+        "deletedCards": [
+          {
+            "id": "2b275263-b7f4-4b9b-b3be-f7f1a613cc59",
+            "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+            "title": "列2卡片2",
+            "description": "",
+            "position": "k",
+            "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+            "createdAt": 1781625583541,
+            "updatedAt": 1781625583541,
+            "version": 1
+          },
+          {
+            "id": "20d4eae9-bf01-43eb-be40-8a40ec9901d6",
+            "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+            "title": "列2卡片3",
+            "description": "",
+            "position": "r",
+            "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+            "createdAt": 1781625583542,
+            "updatedAt": 1781625583542,
+            "version": 1
+          },
+          {
+            "id": "e29b4e66-51a6-451c-8102-dab607d09ec6",
+            "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+            "title": "列2卡片1",
+            "description": "",
+            "position": "V",
+            "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+            "createdAt": 1781625583540,
+            "updatedAt": 1781625583540,
+            "version": 1
+          }
+        ]
+      },
+      "undone": true,
+      "createdAt": 1781625583545
+    },
+    "32": {
+      "id": 32,
+      "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+      "seq": 32,
+      "userId": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+      "type": "undo",
+      "payload": {
+        "undoneOpId": 31,
+        "undoneOpSeq": 31,
+        "undoneOpType": "column_delete",
+        "inverse": {
+          "action": "column_create",
+          "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+          "title": "已完成",
+          "position": "k",
+          "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+          "createdAt": 1781625583471,
+          "deletedCards": [
+            {
+              "id": "2b275263-b7f4-4b9b-b3be-f7f1a613cc59",
+              "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+              "title": "列2卡片2",
+              "description": "",
+              "position": "k",
+              "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+              "createdAt": 1781625583541,
+              "updatedAt": 1781625583541,
+              "version": 1
+            },
+            {
+              "id": "20d4eae9-bf01-43eb-be40-8a40ec9901d6",
+              "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+              "title": "列2卡片3",
+              "description": "",
+              "position": "r",
+              "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+              "createdAt": 1781625583542,
+              "updatedAt": 1781625583542,
+              "version": 1
+            },
+            {
+              "id": "e29b4e66-51a6-451c-8102-dab607d09ec6",
+              "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+              "title": "列2卡片1",
+              "description": "",
+              "position": "V",
+              "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+              "createdAt": 1781625583540,
+              "updatedAt": 1781625583540,
+              "version": 1
+            }
+          ]
+        },
+        "previousColumn": {
+          "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+          "title": "已完成",
+          "position": "k",
+          "boardId": "bfffb2e4-5ce1-41aa-9508-d88f0c4ac532",
+          "createdAt": 1781625583471,
+          "deletedCards": [
+            {
+              "id": "2b275263-b7f4-4b9b-b3be-f7f1a613cc59",
+              "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+              "title": "列2卡片2",
+              "description": "",
+              "position": "k",
+              "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+              "createdAt": 1781625583541,
+              "updatedAt": 1781625583541,
+              "version": 1
+            },
+            {
+              "id": "20d4eae9-bf01-43eb-be40-8a40ec9901d6",
+              "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+              "title": "列2卡片3",
+              "description": "",
+              "position": "r",
+              "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+              "createdAt": 1781625583542,
+              "updatedAt": 1781625583542,
+              "version": 1
+            },
+            {
+              "id": "e29b4e66-51a6-451c-8102-dab607d09ec6",
+              "columnId": "c293132f-c9aa-4c36-91f8-586ec186979d",
+              "title": "列2卡片1",
+              "description": "",
+              "position": "V",
+              "createdBy": "394d7eac-4313-4eca-910f-3c66b7d95b58",
+              "createdAt": 1781625583540,
+              "updatedAt": 1781625583540,
+              "version": 1
+            }
+          ]
+        }
+      },
+      "undone": false,
+      "createdAt": 1781625583548
+    }
+  },
+  "opIdCounter": 33,
+  "savedAt": 1781625585277
+}

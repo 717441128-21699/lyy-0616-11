@@ -1,6 +1,7 @@
 const { verifyToken } = require('./auth');
-const { getMemberRole } = require('./board');
+const { getMemberRole, canEdit } = require('./board');
 const { getOperationsSince, getBoardSeq } = require('./history');
+const { getStore } = require('./db');
 
 const boardRooms = new Map();
 const userBoardMap = new Map();
@@ -75,6 +76,20 @@ function setupSocketIO(io) {
 
     socket.on('card:move:start', (data) => {
       const { cardId, boardId } = data;
+      if (!cardId || !boardId) return;
+
+      const role = getMemberRole(boardId, userId);
+      if (!role || !canEdit(role)) {
+        socket.emit('error', { message: 'Permission denied' });
+        return;
+      }
+
+      const s = getStore();
+      const card = s.cards.get(cardId);
+      if (!card) return;
+      const col = s.columns.get(card.columnId);
+      if (!col || col.boardId !== boardId) return;
+
       const moveKey = `${boardId}:${cardId}`;
 
       const existing = pendingMoves.get(moveKey);
@@ -103,6 +118,24 @@ function setupSocketIO(io) {
 
     socket.on('card:move:end', (data) => {
       const { cardId, boardId } = data;
+      if (!cardId || !boardId) return;
+
+      const role = getMemberRole(boardId, userId);
+      if (!role || !canEdit(role)) {
+        socket.emit('error', { message: 'Permission denied' });
+        return;
+      }
+
+      const s = getStore();
+      const card = s.cards.get(cardId);
+      if (!card) {
+        const moveKey = `${boardId}:${cardId}`;
+        pendingMoves.delete(moveKey);
+        return;
+      }
+      const col = s.columns.get(card.columnId);
+      if (!col || col.boardId !== boardId) return;
+
       const moveKey = `${boardId}:${cardId}`;
       pendingMoves.delete(moveKey);
 

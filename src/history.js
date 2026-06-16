@@ -1,9 +1,12 @@
-const { getStore } = require('./db');
+const { getStore, markDirty } = require('./db');
 
 function bumpBoardSeq(boardId) {
   const s = getStore();
   const board = s.boards.get(boardId);
-  if (board) board.seq += 1;
+  if (board) {
+    board.seq += 1;
+    markDirty();
+  }
 }
 
 function getBoardSeq(boardId) {
@@ -20,6 +23,7 @@ function recordOperation(boardId, userId, type, payload) {
   board.seq += 1;
   const seq = board.seq;
   const id = s.opIdCounter++;
+  markDirty();
 
   s.operations.set(id, {
     id,
@@ -39,7 +43,7 @@ function getOperationsSince(boardId, sinceSeq) {
   const s = getStore();
   const result = [];
   for (const op of s.operations.values()) {
-    if (op.boardId === boardId && op.seq > sinceSeq && !op.undone) {
+    if (op.boardId === boardId && op.seq > sinceSeq) {
       result.push(op);
     }
   }
@@ -76,27 +80,31 @@ function undoOperation(boardId, userId, opId) {
 
   if (!op) throw new Error('No operation to undo');
   if (op.undone) throw new Error('Operation already undone');
-  if (op.user_id !== undefined) {
-    if (op.userId !== userId) throw new Error('You can only undo your own operations');
-  } else {
-    if (op.userId !== userId) throw new Error('You can only undo your own operations');
-  }
+  if (op.userId !== userId) throw new Error('You can only undo your own operations');
 
   const inverse = computeInverse(op.type, op.payload);
 
   op.undone = true;
+  markDirty();
 
   if (inverse) {
     applyInverse(boardId, op.type, inverse);
   }
 
-  const seq = recordOperation(boardId, userId, 'undo', {
+  const payload = {
     undoneOpId: op.id,
     undoneOpSeq: op.seq,
     undoneOpType: op.type,
-  });
+    inverse: inverse,
+  };
 
-  return { undoneOpId: op.id, undoneOpType: op.type, seq };
+  if (op.type === 'column_delete') {
+    payload.previousColumn = op.payload;
+  }
+
+  const seq = recordOperation(boardId, userId, 'undo', payload);
+
+  return { undoneOpId: op.id, undoneOpType: op.type, seq, inverse };
 }
 
 function computeInverse(type, payload) {
@@ -134,8 +142,10 @@ function computeInverse(type, payload) {
       return {
         action: 'column_create',
         columnId: payload.columnId,
-        title: payload.title || '',
-        position: payload.position || '',
+        title: payload.title,
+        position: payload.position,
+        boardId: payload.boardId,
+        createdAt: payload.createdAt,
         deletedCards: payload.deletedCards || [],
       };
     case 'column_update':
@@ -178,6 +188,7 @@ function applyInverse(boardId, originalType, inverse) {
         if (inverse.title !== undefined) card.title = inverse.title;
         if (inverse.description !== undefined) card.description = inverse.description;
         card.updatedAt = Date.now();
+        markDirty();
       }
       break;
     }
@@ -187,6 +198,7 @@ function applyInverse(boardId, originalType, inverse) {
         card.columnId = inverse.toColumnId;
         card.position = inverse.position;
         card.updatedAt = Date.now();
+        markDirty();
       }
       break;
     }
@@ -217,12 +229,18 @@ function applyInverse(boardId, originalType, inverse) {
     }
     case 'column_update': {
       const col = s.columns.get(inverse.columnId);
-      if (col) col.title = inverse.title;
+      if (col) {
+        col.title = inverse.title;
+        markDirty();
+      }
       break;
     }
     case 'column_move': {
       const col = s.columns.get(inverse.columnId);
-      if (col) col.position = inverse.position;
+      if (col) {
+        col.position = inverse.position;
+        markDirty();
+      }
       break;
     }
   }

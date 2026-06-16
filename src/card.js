@@ -1,5 +1,5 @@
 const { v4: uuidv4 } = require('uuid');
-const { getStore } = require('./db');
+const { getStore, markDirty } = require('./db');
 const { generateKeyBetween } = require('./fractional');
 const { recordOperation } = require('./history');
 const { getMemberRole, canEdit } = require('./board');
@@ -12,10 +12,30 @@ function createCard(columnId, userId, title, description, afterCardId, beforeCar
   const role = getMemberRole(col.boardId, userId);
   if (!canEdit(role)) throw new Error('Permission denied');
 
-  let position;
-  const afterPos = afterCardId ? (s.cards.get(afterCardId) || {}).position : null;
-  const beforePos = beforeCardId ? (s.cards.get(beforeCardId) || {}).position : null;
-  position = generateKeyBetween(afterPos || null, beforePos || null);
+  let afterPos = null;
+  let beforePos = null;
+
+  if (afterCardId) {
+    const afterCard = s.cards.get(afterCardId);
+    if (afterCard) afterPos = afterCard.position;
+  }
+  if (beforeCardId) {
+    const beforeCard = s.cards.get(beforeCardId);
+    if (beforeCard) beforePos = beforeCard.position;
+  }
+
+  if (!afterCardId && !beforeCardId) {
+    let lastPos = null;
+    for (const card of s.cards.values()) {
+      if (card.columnId === columnId && (!lastPos || card.position > lastPos)) {
+        lastPos = card.position;
+      }
+    }
+    afterPos = lastPos;
+    beforePos = null;
+  }
+
+  const position = generateKeyBetween(afterPos, beforePos);
 
   const id = uuidv4();
   const now = Date.now();
@@ -51,6 +71,7 @@ function updateCard(cardId, userId, updates) {
     }
   }
   card.updatedAt = Date.now();
+  markDirty();
 
   const seq = recordOperation(col.boardId, userId, 'card_update', {
     cardId,
@@ -76,10 +97,30 @@ function moveCard(cardId, userId, targetColumnId, afterCardId, beforeCardId) {
   const role = getMemberRole(srcCol.boardId, userId);
   if (!canEdit(role)) throw new Error('Permission denied');
 
-  let position;
-  const afterPos = afterCardId ? (s.cards.get(afterCardId) || {}).position : null;
-  const beforePos = beforeCardId ? (s.cards.get(beforeCardId) || {}).position : null;
-  position = generateKeyBetween(afterPos || null, beforePos || null);
+  let afterPos = null;
+  let beforePos = null;
+
+  if (afterCardId) {
+    const afterCard = s.cards.get(afterCardId);
+    if (afterCard) afterPos = afterCard.position;
+  }
+  if (beforeCardId) {
+    const beforeCard = s.cards.get(beforeCardId);
+    if (beforeCard) beforePos = beforeCard.position;
+  }
+
+  if (!afterCardId && !beforeCardId) {
+    let lastPos = null;
+    for (const c of s.cards.values()) {
+      if (c.columnId === targetColumnId && c.id !== cardId && (!lastPos || c.position > lastPos)) {
+        lastPos = c.position;
+      }
+    }
+    afterPos = lastPos;
+    beforePos = null;
+  }
+
+  const position = generateKeyBetween(afterPos, beforePos);
 
   const previousColumnId = card.columnId;
   const previousPosition = card.position;
@@ -87,6 +128,7 @@ function moveCard(cardId, userId, targetColumnId, afterCardId, beforeCardId) {
   card.columnId = targetColumnId;
   card.position = position;
   card.updatedAt = Date.now();
+  markDirty();
 
   const seq = recordOperation(srcCol.boardId, userId, 'card_move', {
     cardId,

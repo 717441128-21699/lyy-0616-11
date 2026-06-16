@@ -1,5 +1,5 @@
 const { v4: uuidv4 } = require('uuid');
-const { getStore } = require('./db');
+const { getStore, markDirty } = require('./db');
 const { generateKeyBetween } = require('./fractional');
 const { recordOperation, bumpBoardSeq } = require('./history');
 
@@ -117,7 +117,10 @@ function updateMemberRole(boardId, operatorId, targetUserId, newRole) {
 
   const key = `${boardId}:${targetUserId}`;
   const m = s.boardMembers.get(key);
-  if (m) m.role = newRole;
+  if (m) {
+    m.role = newRole;
+    markDirty();
+  }
   bumpBoardSeq(boardId);
 }
 
@@ -171,6 +174,7 @@ function updateColumn(columnId, userId, title) {
 
   const prevTitle = col.title;
   col.title = title;
+  markDirty();
 
   const seq = recordOperation(col.boardId, userId, 'column_update', {
     columnId, title, previousTitle: prevTitle,
@@ -194,11 +198,21 @@ function deleteColumn(columnId, userId) {
       s.cards.delete(cid);
     }
   }
+  deletedCards.sort((a, b) => a.position.localeCompare(b.position));
+
+  const columnData = {
+    columnId: col.id,
+    title: col.title,
+    position: col.position,
+    boardId: col.boardId,
+    createdAt: col.createdAt,
+  };
 
   s.columns.delete(columnId);
 
   const seq = recordOperation(col.boardId, userId, 'column_delete', {
-    columnId, boardId: col.boardId, deletedCards,
+    ...columnData,
+    deletedCards,
   });
 
   return { columnId, boardId: col.boardId, seq };
@@ -239,6 +253,7 @@ function moveColumn(columnId, userId, beforeColumnId) {
 
   const previousPosition = col.position;
   col.position = newPosition;
+  markDirty();
 
   const seq = recordOperation(col.boardId, userId, 'column_move', {
     columnId, newPosition, previousPosition, beforeColumnId,
